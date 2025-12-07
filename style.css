@@ -1,0 +1,418 @@
+/* ==============================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ============================================== */
+:root {
+    /* Colors */
+    --color-primary-blue: #0099cc;
+    --color-blue: #1cb5e0;
+    --color-blue-bg: #e8f4f8;
+    --color-yellow: #ffd100;
+    --color-yellow-bg: #fffef5;
+    --color-pink: #d9027d;
+    --color-pink-bg: #fef0f7;
+    --color-text-dark: #2c3e50;
+    --color-text-muted: #5a6c7d;
+    --color-white: #fff;
+    
+    /* Spacing */
+    --spacing-xs: 12px;
+    --spacing-sm: 15px;
+    --spacing-md: 30px;
+    --spacing-lg: 40px;
+    --spacing-xl: 50px;
+    --spacing-2xl: 60px;
+    --spacing-3xl: 100px;
+    
+    /* Sizes */
+    --color-button-size: 32px;
+    --loader-size: 120px;
+    --icon-size: 24px;
+    --logo-max-width: 150px;
+    --logo-max-height: 50px;
+    
+    /* Border Radius */
+    --border-radius-sm: 4px;
+    --border-radius-full: 50%;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.4s ease;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ==============================================
+   RESET & BASE STYLES
+   ============================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-blue-bg);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-slow);
+}
+
+/* ==============================================
+   LAYOUT
+   ============================================== */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    gap: var(--spacing-3xl);
+    flex-wrap: wrap;
+    max-width: 1400px;
+    width: 100%;
+}
+
+/* ==============================================
+   UMBRELLA SECTION
+   ============================================== */
+.umbrella-section {
+    flex: 1 1 500px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.umbrella-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.umbrella {
+    width: 100%;
+    display: block;
+    transition: opacity var(--transition-normal);
+}
+
+.umbrella.loading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Logo Preview */
+.logo-preview {
+    position: absolute;
+    width: auto;
+    height: auto;
+    max-width: var(--logo-max-width);
+    max-height: var(--logo-max-height);
+    bottom: 14%;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    display: none;
+    animation: fadeIn var(--transition-normal) ease-in;
+    transition: opacity var(--transition-normal);
+    object-fit: contain;
+}
+
+.logo-preview.loading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==============================================
+   LOADER
+   ============================================== */
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--loader-size);
+    height: var(--loader-size);
+    display: none;
+    z-index: 10;
+}
+
+.loader.active {
+    display: block;
+}
+
+.loader img {
+    width: 100%;
+    height: 100%;
+    animation: spin 1.5s linear infinite;
+    filter: brightness(0) saturate(100%);
+    transition: filter var(--transition-normal);
+}
+
+.loader img.blue {
+    filter: brightness(0) saturate(100%) invert(63%) sepia(71%) saturate(1234%) hue-rotate(160deg) brightness(95%) contrast(101%);
+}
+
+.loader img.yellow {
+    filter: brightness(0) saturate(100%) invert(88%) sepia(95%) saturate(1613%) hue-rotate(358deg) brightness(104%) contrast(104%);
+}
+
+.loader img.pink {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(97%) saturate(5951%) hue-rotate(308deg) brightness(90%) contrast(111%);
+}
+
+/* ==============================================
+   ANIMATIONS
+   ============================================== */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 50%) scale(1);
+    }
+}
+
+/* ==============================================
+   CONTROLS SECTION
+   ============================================== */
+.controls {
+    flex: 0 1 500px;
+    max-width: 550px;
+}
+
+h1 {
+    font-size: 64px;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text-dark);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-weight: 400;
+    font-size: 32px;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.desc {
+    color: var(--color-text-muted);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ==============================================
+   COLOR SELECTION
+   ============================================== */
+.colors {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.color {
+    width: var(--color-button-size);
+    height: var(--color-button-size);
+    border-radius: var(--border-radius-full);
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition-fast);
+    position: relative;
+    box-shadow: var(--shadow-sm);
+}
+
+.color:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.color.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--border-radius-full);
+    box-shadow: 0 0 0 6px;
+    color: inherit;
+    opacity: 0.4;
+}
+
+/* Color Button Variants */
+.btn-color-blue {
+    background-color: var(--color-blue);
+    color: var(--color-blue);
+}
+
+.btn-color-yellow {
+    background-color: var(--color-yellow);
+    color: var(--color-yellow);
+}
+
+.btn-color-pink {
+    background-color: var(--color-pink);
+    color: var(--color-pink);
+}
+
+/* ==============================================
+   UPLOAD BUTTON
+   ============================================== */
+.upload-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xs);
+    background: var(--color-primary-blue);
+    padding: 18px 20px;
+    color: var(--color-white);
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+}
+
+.upload-btn:hover {
+    filter: brightness(0.9);
+}
+
+.upload-btn:active {
+    transform: scale(0.98);
+}
+
+.upload-btn input {
+    display: none;
+}
+
+/* Upload Icon */
+.upload-icon {
+    flex-shrink: 0;
+    transition: opacity var(--transition-normal);
+    position: relative;
+    filter: brightness(0) invert(1);
+}
+
+.upload-icon.hidden {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+}
+
+/* Button Loader */
+.btn-loader {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    animation: spin 1.5s linear infinite;
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    left: 0;
+    filter: brightness(0) invert(1);
+    transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.btn-loader.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+}
+
+/* Button Text */
+.btn-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 120px);
+    transition: max-width var(--transition-normal);
+}
+
+.close-icon.active ~ .btn-text {
+    max-width: calc(100% - 120px);
+}
+
+/* Close Icon */
+.close-icon {
+    opacity: 0;
+    visibility: hidden;
+    margin-left: auto;
+    cursor: pointer;
+    filter: brightness(0) invert(1);
+}
+
+.close-icon.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.close-icon:hover {
+    transform: scale(1.1);
+}
+
+/* ==============================================
+   RESPONSIVE DESIGN
+   ============================================== */
+@media (max-width: 1024px) {
+    .container {
+        gap: var(--spacing-2xl);
+        padding: var(--spacing-lg) 20px;
+    }
+    
+    h1 {
+        font-size: 48px;
+    }
+    
+    .subtitle {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        gap: var(--spacing-lg);
+        padding: var(--spacing-md) 20px;
+    }
+    
+    h1 {
+        font-size: 40px;
+    }
+    
+    .subtitle {
+        font-size: 24px;
+    }
+    
+    .desc {
+        font-size: 16px;
+    }
+    
+    .color {
+        width: 28px;
+        height: 28px;
+    }
+}

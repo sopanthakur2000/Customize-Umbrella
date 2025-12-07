@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Customize your umbrella with different colors and upload your logo">
+    <title>Custom Umbrella Designer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Umbrella Preview Section -->
+        <section class="umbrella-section" aria-label="Umbrella Preview">
+            <div class="umbrella-wrapper">
+                <!-- Umbrella Image -->
+                <img 
+                    id="umbrellaImg" 
+                    src="images/Blue umbrella.png" 
+                    class="umbrella" 
+                    alt="Customizable umbrella"
+                >
+                
+                <!-- Logo Preview -->
+                <img 
+                    id="logoPreview" 
+                    class="logo-preview" 
+                    alt="Uploaded logo preview"
+                >
+                
+                <!-- Loading Spinner -->
+                <div id="loader" class="loader" aria-hidden="true">
+                    <img src="images/loader_icon.svg" alt="Loading">
+                </div>
+            </div>
+        </section>
+
+        <!-- Customization Controls Section -->
+        <section class="controls" aria-label="Customization Controls">
+            <h1>Custom Umbrella</h1>
+
+            <!-- Color Selection -->
+            <div class="colors" role="group" aria-label="Color selection">
+                <button 
+                    class="color btn-color-blue active" 
+                    data-color="blue"
+                    aria-label="Blue umbrella"
+                ></button>
+                <button 
+                    class="color btn-color-yellow" 
+                    data-color="yellow"
+                    aria-label="Yellow umbrella"
+                ></button>
+                <button 
+                    class="color btn-color-pink" 
+                    data-color="pink"
+                    aria-label="Pink umbrella"
+                ></button>
+            </div>
+
+            <!-- Logo Upload Section -->
+            <h2 class="subtitle">Customize your umbrella</h2>
+            <p class="desc">
+                Upload a logo for an instant preview.<br>
+                .png and .jpg files only. Max file size is 5MB.
+            </p>
+
+            <!-- Upload Button -->
+            <label class="upload-btn" aria-label="Upload logo">
+                <!-- Upload Icon -->
+                <img 
+                    class="upload-icon" 
+                    src="images/upload_icon.svg" 
+                    alt=""
+                    aria-hidden="true"
+                >
+                
+                <!-- Button Loader -->
+                <img 
+                    id="btnLoader" 
+                    class="btn-loader" 
+                    src="images/loader_icon.svg" 
+                    alt="Loading"
+                    aria-hidden="true"
+                >
+                
+                <!-- Button Text -->
+                <span class="btn-text">UPLOAD LOGO</span>
+                
+                <!-- Hidden File Input -->
+                <input 
+                    type="file" 
+                    id="fileInput" 
+                    accept="image/png,image/jpeg,image/jpg"
+                    aria-label="Choose logo file"
+                >
+                
+                <!-- Close Icon -->
+                <img 
+                    id="closeIcon" 
+                    class="close-icon" 
+                    src="images/close_icon.svg" 
+                    alt="Remove uploaded logo"
+                >
+            </label>
+        </section>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
